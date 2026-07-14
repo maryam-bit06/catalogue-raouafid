@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion — Espace Admin RAOUAFID AL KHEIR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+<div class="auth-shell">
+  <div class="auth-card">
+    <span class="mark">RA</span>
+    <h1>Espace Admin</h1>
+    <p class="sub">Connectez-vous pour gérer les produits et catégories de RAOUAFID AL KHEIR.</p>
+
+    <div id="alert-slot"></div>
+
+    <form id="login-form">
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" required placeholder="admin@raouafidalkheir.ma">
+      </div>
+      <div class="field">
+        <label for="password">Mot de passe</label>
+        <input type="password" id="password" required placeholder="••••••••">
+      </div>
+      <button type="submit" class="btn btn--primary" id="login-btn">Se connecter</button>
+    </form>
+
+    <div class="auth-switch">Pas encore de compte admin ? <a href="register.html">Créer un compte</a></div>
+  </div>
+</div>
+
+<script src="../assets/js/config.js"></script>
+<script src="assets/js/admin-api.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  if (AdminAPI.isLoggedIn()) window.location.href = "index.html";
+
+  if (params.get("expired")){
+    document.getElementById("alert-slot").innerHTML =
+      `<div class="alert alert--error">Votre session a expiré, veuillez vous reconnecter.</div>`;
+  }
+
+  document.getElementById("login-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("login-btn");
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    btn.disabled = true; btn.textContent = "Connexion...";
+    document.getElementById("alert-slot").innerHTML = "";
+
+    try{
+      await AdminAPI.login(email, password);
+      window.location.href = "index.html";
+    }catch(err){
+      document.getElementById("alert-slot").innerHTML =
+        `<div class="alert alert--error">${err.message || "Email ou mot de passe incorrect."}</div>`;
+      btn.disabled = false; btn.textContent = "Se connecter";
+    }
+  });
+</script>
+</body>
+</html>

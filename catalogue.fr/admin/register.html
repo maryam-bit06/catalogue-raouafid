@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Créer un compte admin — RAOUAFID AL KHEIR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+<div class="auth-shell">
+  <div class="auth-card">
+    <span class="mark">RA</span>
+    <h1>Créer un compte admin</h1>
+    <p class="sub">Ce formulaire utilise votre endpoint existant <code>/api/auth/register</code>.</p>
+
+    <div id="alert-slot"></div>
+
+    <form id="register-form">
+      <div class="field">
+        <label for="fullName">Nom complet</label>
+        <input type="text" id="fullName" required placeholder="Ex : Ahmed Raouafid">
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" required placeholder="admin@raouafidalkheir.ma">
+      </div>
+      <div class="field">
+        <label for="password">Mot de passe</label>
+        <input type="password" id="password" required minlength="6" placeholder="6 caractères minimum">
+      </div>
+      <button type="submit" class="btn btn--primary" id="register-btn">Créer le compte</button>
+    </form>
+
+    <div class="auth-switch">Déjà un compte ? <a href="login.html">Se connecter</a></div>
+  </div>
+</div>
+
+<script src="../assets/js/config.js"></script>
+<script src="assets/js/admin-api.js"></script>
+<script>
+  document.getElementById("register-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("register-btn");
+    const fullName = document.getElementById("fullName").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    btn.disabled = true; btn.textContent = "Création...";
+    document.getElementById("alert-slot").innerHTML = "";
+
+    try{
+      await AdminAPI.register(fullName, email, password);
+      document.getElementById("alert-slot").innerHTML =
+        `<div class="alert alert--success">Compte créé avec succès. Vous pouvez vous connecter.</div>`;
+      setTimeout(() => window.location.href = "login.html", 1200);
+    }catch(err){
+      document.getElementById("alert-slot").innerHTML =
+        `<div class="alert alert--error">${err.message || "Impossible de créer le compte."}</div>`;
+      btn.disabled = false; btn.textContent = "Créer le compte";
+    }
+  });
+</script>
+</body>
+</html>

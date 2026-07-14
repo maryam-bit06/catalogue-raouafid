@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tableau de bord — Espace Admin RAOUAFID AL KHEIR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+<div class="admin-shell" id="app">
+  <div class="main">
+    <div id="topbar-slot"></div>
+    <div class="content">
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-card__icon" id="ic-1"></span>
+          <div><div class="stat-card__value" id="stat-products">–</div><div class="stat-card__label">Total produits</div></div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__icon" id="ic-2"></span>
+          <div><div class="stat-card__value" id="stat-categories">–</div><div class="stat-card__label">Catégories</div></div>
+        </div>
+        <div class="stat-card muted">
+          <span class="stat-card__icon" id="ic-3"></span>
+          <div><div class="stat-card__value">—</div><div class="stat-card__label">Fournisseurs (à venir)</div></div>
+        </div>
+        <div class="stat-card muted">
+          <span class="stat-card__icon" id="ic-4"></span>
+          <div><div class="stat-card__value">—</div><div class="stat-card__label">Utilisateurs (à venir)</div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head">
+          <h2>Derniers produits ajoutés</h2>
+          <a href="products.html" class="btn btn--primary btn--sm">Gérer les produits</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Image</th><th>Nom</th><th>Marque</th><th>Catégorie</th></tr></thead>
+            <tbody id="recent-products-body">
+              <tr><td colspan="4"><div class="skeleton" style="height:44px;"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><h2>Répartition par catégorie</h2></div>
+        <div id="category-breakdown" class="table-wrap"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/config.js"></script>
+<script src="assets/js/admin-api.js"></script>
+<script src="assets/js/admin-layout.js"></script>
+<script src="assets/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestion des produits — Espace Admin RAOUAFID AL KHEIR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+<div class="admin-shell" id="app">
+  <div class="main">
+    <div id="topbar-slot"></div>
+    <div class="content">
+
+      <div class="panel">
+        <div class="panel__head">
+          <h2>Gestion des produits</h2>
+          <button class="btn btn--primary" id="add-product-btn"><span id="ic-plus"></span>Ajouter un produit</button>
+        </div>
+
+        <div class="toolbar">
+          <div class="search">
+            <span id="ic-search"></span>
+            <input type="search" id="search-input" placeholder="Rechercher un produit...">
+          </div>
+          <select id="category-filter"><option value="all">Toutes catégories</option></select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Image</th><th>Nom du produit</th><th>Marque</th><th>Catégorie</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="products-body">
+              <tr><td colspan="6"><div class="skeleton" style="height:48px;"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="results-info" style="font-size:12.5px;color:var(--grey-500);margin-top:10px;"></div>
+        <div class="pagination" id="pagination"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/config.js"></script>
+<script src="assets/js/admin-api.js"></script>
+<script src="assets/js/admin-layout.js"></script>
+<script src="assets/js/products.js"></script>
+</body>
+</html>

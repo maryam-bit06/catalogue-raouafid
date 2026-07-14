@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — RAOUAFID AL KHEIR</title>
+<meta name="description" content="Contactez RAOUAFID AL KHEIR à Es-Semara pour toute demande de devis en matériaux de construction.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div id="topbar-slot"></div>
+<div id="header-slot"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Contact</span>
+    <h1>Demandez votre devis</h1>
+    <div class="breadcrumb"><a href="index.html">Accueil</a> / Contact</div>
+  </div>
+</section>
+
+<main class="section">
+  <div class="container contact-grid">
+
+    <div class="reveal">
+      <div class="contact-card">
+        <span class="contact-card__icon" id="ic-pin"></span>
+        <div><h4>Adresse</h4><p id="c-address"></p></div>
+      </div>
+      <div class="contact-card">
+        <span class="contact-card__icon" id="ic-phone"></span>
+        <div><h4>Téléphone</h4><a id="c-phone"></a></div>
+      </div>
+      <div class="contact-card">
+        <span class="contact-card__icon" id="ic-mail"></span>
+        <div><h4>Email</h4><a id="c-email"></a></div>
+      </div>
+      <div class="contact-card">
+        <span class="contact-card__icon" id="ic-whatsapp"></span>
+        <div><h4>WhatsApp</h4><a id="c-whatsapp">Discuter sur WhatsApp</a></div>
+      </div>
+
+      <div class="map-embed reveal">
+        <iframe title="Localisation RAOUAFID AL KHEIR"
+          src="https://www.google.com/maps?q=Av+Hassan+II,+Es+Semara,+Maroc&output=embed"
+          loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <form class="contact-form reveal" id="quote-form">
+      <h3 style="margin-bottom:6px;">Formulaire de demande de devis</h3>
+      <p style="font-size:13.5px;color:var(--grey-500);margin-bottom:22px;">Ce catalogue ne permet pas de commander en ligne. Remplissez ce formulaire pour recevoir un devis personnalisé — il ouvrira votre messagerie prête à envoyer.</p>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="f-name">Nom complet</label>
+          <input type="text" id="f-name" required placeholder="Votre nom">
+        </div>
+        <div class="field">
+          <label for="f-phone">Téléphone</label>
+          <input type="tel" id="f-phone" required placeholder="06 XX XX XX XX">
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:16px;">
+        <label for="f-email">Email</label>
+        <input type="email" id="f-email" placeholder="vous@exemple.com">
+      </div>
+      <div class="field" style="margin-bottom:16px;">
+        <label for="f-product">Produit(s) souhaité(s)</label>
+        <input type="text" id="f-product" placeholder="Ex : Ciment 25kg, Fer à béton 12mm...">
+      </div>
+      <div class="field" style="margin-bottom:22px;">
+        <label for="f-message">Message</label>
+        <textarea id="f-message" rows="5" placeholder="Décrivez votre besoin (quantités, délais, adresse de livraison...)"></textarea>
+      </div>
+
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <button type="submit" class="btn btn--primary">Envoyer par email</button>
+        <button type="button" class="btn btn--dark" id="send-whatsapp">Envoyer sur WhatsApp</button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<div id="footer-slot"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/partials.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  mountLayout("contact");
+  const c = APP_CONFIG.COMPANY;
+
+  document.getElementById("ic-pin").innerHTML = ICONS_UI.pin;
+  document.getElementById("ic-phone").innerHTML = ICONS_UI.phone;
+  document.getElementById("ic-mail").innerHTML = ICONS_UI.mail;
+  document.getElementById("ic-whatsapp").innerHTML = ICONS_UI.whatsapp;
+
+  document.getElementById("c-address").textContent = c.address;
+  document.getElementById("c-phone").textContent = c.phone;
+  document.getElementById("c-phone").href = c.phoneHref;
+  document.getElementById("c-email").textContent = c.email;
+  document.getElementById("c-email").href = `mailto:${c.email}`;
+  document.getElementById("c-whatsapp").href = c.whatsapp;
+
+  function buildMessage(){
+    const name = document.getElementById("f-name").value.trim();
+    const phone = document.getElementById("f-phone").value.trim();
+    const email = document.getElementById("f-email").value.trim();
+    const product = document.getElementById("f-product").value.trim();
+    const message = document.getElementById("f-message").value.trim();
+    return `Bonjour, je souhaite un devis.\n\nNom : ${name}\nTéléphone : ${phone}\nEmail : ${email || "-"}\nProduit(s) : ${product || "-"}\n\nMessage :\n${message || "-"}`;
+  }
+
+  document.getElementById("quote-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const body = encodeURIComponent(buildMessage());
+    window.location.href = `mailto:${c.email}?subject=${encodeURIComponent("Demande de devis - site catalogue")}&body=${body}`;
+  });
+
+  document.getElementById("send-whatsapp").addEventListener("click", () => {
+    const text = encodeURIComponent(buildMessage());
+    window.open(`${c.whatsapp}?text=${text}`, "_blank");
+  });
+});
+</script>
+</body>
+</html>

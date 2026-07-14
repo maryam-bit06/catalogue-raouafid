@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catalogue produits — RAOUAFID AL KHEIR</title>
+<meta name="description" content="Parcourez notre catalogue complet de matériaux de construction : ciment, briques, fer à béton, carrelage, plomberie, électricité, outillage et plus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div id="topbar-slot"></div>
+<div id="header-slot"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Catalogue</span>
+    <h1>Notre catalogue produits</h1>
+    <div class="breadcrumb"><a href="index.html">Accueil</a> / Catalogue</div>
+  </div>
+</section>
+
+<main class="section">
+  <div class="container catalogue">
+
+    <aside class="filters">
+      <h3>Catégories</h3>
+      <div class="filters__list" id="filters-list">
+        <button class="filters__item active" data-cat="all">Toutes les catégories</button>
+      </div>
+      <button class="btn btn--ghost btn--sm btn--block filters__reset" id="reset-filters">Réinitialiser</button>
+    </aside>
+
+    <div>
+      <div class="catalogue__toolbar">
+        <div class="toolbar-search">
+          <input type="search" id="catalogue-search" placeholder="Rechercher un produit...">
+        </div>
+        <span class="results-count" id="results-count"></span>
+      </div>
+
+      <div class="prod-grid" id="products-grid">
+        <div class="skeleton" style="height:280px;"></div><div class="skeleton" style="height:280px;"></div>
+        <div class="skeleton" style="height:280px;"></div><div class="skeleton" style="height:280px;"></div>
+        <div class="skeleton" style="height:280px;"></div><div class="skeleton" style="height:280px;"></div>
+      </div>
+
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </div>
+</main>
+
+<div id="footer-slot"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/partials.js"></script>
+<script src="assets/js/catalogue.js"></script>
+</body>
+</html>
